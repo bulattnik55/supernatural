@@ -1,0 +1,1630 @@
+/* ===== ОСНОВНЫЕ СТИЛИ ===== */
+:root {
+    --blood: #8B0000;
+    --blood-dark: #5A0000;
+    --blood-light: #B22222;
+    --hunter-black: #0A0A0A;
+    --hunter-dark: #1A1A1A;
+    --hunter-gray: #2D2D2D;
+    --silver: #C0C0C0;
+    --gold: #FFD700;
+    --impala: #000000;
+    --demon: #4A0000;
+    --angel: #1E3A8A;
+    --text: #FFFFFF;
+    --text-dim: #AAAAAA;
+    --text-dark: #666666;
+    --salt: #F8F8F8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Gothic A1', sans-serif;
+    background: var(--hunter-black);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* ===== ФОНОВЫЕ ЭФФЕКТЫ ===== */
+.bg-bullets {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -3;
+    background: 
+        radial-gradient(circle at 20% 30%, transparent 1px, var(--hunter-dark) 2px) 0 0 / 100px 100px,
+        radial-gradient(circle at 80% 70%, transparent 1px, var(--hunter-dark) 2px) 0 0 / 120px 120px;
+    opacity: 0.1;
+}
+
+.salt-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--salt) 0px,
+        var(--salt) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    z-index: 9999;
+    animation: saltMove 2s linear infinite;
+}
+
+.pentagram-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,92 50,70 21,92 32,57 2,35 39,35" fill="none" stroke="%238B0000" stroke-width="0.5" opacity="0.05"/></svg>') center/contain no-repeat;
+    z-index: -2;
+    opacity: 0.1;
+    animation: rotateSlow 60s linear infinite;
+}
+
+/* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
+.top-bar {
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid var(--blood);
+    padding: 0.5rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9998;
+}
+
+.top-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hunter-code {
+    color: var(--silver);
+    font-family: 'Special Elite', monospace;
+}
+
+.hunter-count {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-dim);
+}
+
+.hunter-count i {
+    color: var(--blood);
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.main-nav {
+    position: fixed;
+    top: 30px;
+    width: 100%;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+    z-index: 9997;
+    padding: 1rem 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.devil-trap-animated {
+    width: 40px;
+    height: 40px;
+    background: conic-gradient(from 0deg, var(--blood), var(--blood-dark), var(--blood));
+    -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="2"/><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="white" stroke-width="2"/></svg>') center/contain no-repeat;
+    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="2"/><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="white" stroke-width="2"/></svg>') center/contain no-repeat;
+    animation: devilSpin 10s linear infinite;
+}
+
+.logo-text h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, var(--silver), var(--text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+}
+
+.tagline {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.7rem;
+    color: var(--blood);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dim);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    transition: transform 0.3s;
+}
+
+.nav-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 0;
+    height: 2px;
+    background: var(--blood);
+    transition: all 0.3s;
+}
+
+.nav-item:hover {
+    color: var(--text);
+}
+
+.nav-item:hover .nav-icon {
+    transform: scale(1.2);
+    color: var(--blood);
+}
+
+.nav-item:hover::after {
+    width: 100%;
+    transform: translateX(-50%) scaleX(1);
+}
+
+.audio-toggle, .mobile-toggle {
+    background: rgba(139, 0, 0, 0.2);
+    border: 1px solid var(--blood);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.audio-toggle:hover, .mobile-toggle:hover {
+    background: var(--blood);
+    transform: scale(1.1);
+}
+
+.mobile-toggle {
+    display: none;
+}
+
+.mobile-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 150px 0 100px;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.blood-splatter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at center, var(--blood) 0%, transparent 70%);
+    opacity: 0.1;
+    filter: blur(50px);
+}
+
+.embers {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(to top, rgba(139, 0, 0, 0.1), transparent);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-main-photo {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.5s;
+}
+
+.hero-main-photo:hover {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(45deg, var(--hunter-dark), var(--hunter-gray));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    border: 3px dashed var(--blood);
+}
+
+.photo-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--blood);
+}
+
+.hero-info {
+    position: relative;
+}
+
+.years-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.year-start, .year-end {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.years-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+.title-line {
+    display: block;
+}
+
+.highlight {
+    color: var(--blood);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--blood);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: expandLine 1s 0.5s forwards;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.stat-box {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-number {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.quote-card {
+    background: rgba(139, 0, 0, 0.1);
+    border-left: 3px solid var(--blood);
+    padding: 2rem;
+    position: relative;
+}
+
+.quote-mark {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    color: var(--blood);
+    opacity: 0.5;
+}
+
+.quote-text {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.quote-author {
+    font-family: 'Special Elite', monospace;
+    color: var(--silver);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--blood), transparent);
+    margin: 0 auto 1rem;
+    animation: scrollLine 2s infinite;
+}
+
+.scroll-text {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ===== ОХОТНИКИ ===== */
+.hunters-section {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, var(--hunter-black), var(--hunter-dark));
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.section-icon {
+    font-size: 2rem;
+    color: var(--blood);
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.section-subtitle {
+    font-family: 'Special Elite', monospace;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.hunters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.hunter-card {
+    background: var(--hunter-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.hunter-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--blood);
+}
+
+.hunter-image-container {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 1.5rem;
+}
+
+.image-placeholder.dean {
+    background: linear-gradient(45deg, #1a1a1a, #333);
+}
+
+.image-placeholder.sam {
+    background: linear-gradient(45deg, #2d2d2d, #444);
+}
+
+.image-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--text-dim);
+}
+
+.hunter-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    padding: 2rem;
+}
+
+.hunter-quote {
+    font-style: italic;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.hunter-status {
+    font-family: 'Special Elite', monospace;
+    color: var(--blood);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.hunter-info {
+    padding: 2rem;
+}
+
+.hunter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.hunter-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--silver);
+}
+
+.hunter-badge {
+    background: var(--blood);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.hunter-details {
+    margin-bottom: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    margin-bottom: 0.5rem;
+}
+
+.detail-label {
+    color: var(--text-dim);
+    min-width: 150px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.hunter-stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.mini-stat {
+    text-align: center;
+    flex: 1;
+    padding: 1rem;
+    background: rgba(139, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.mini-number {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+}
+
+.mini-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.supporting-cast {
+    margin-top: 4rem;
+}
+
+.support-title {
+    font-family: 'Special Elite', monospace;
+    color: var(--silver);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    font-size: 1.5rem;
+}
+
+.cast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.cast-card {
+    background: var(--hunter-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.cast-card:hover {
+    transform: translateY(-5px);
+}
+
+.cast-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 3rem;
+}
+
+.cast-placeholder.angel { background: linear-gradient(45deg, #1e3a8a, #3b82f6); }
+.cast-placeholder.bobby { background: linear-gradient(45deg, #444, #666); }
+.cast-placeholder.crowley { background: linear-gradient(45deg, #4a0000, #8b0000); }
+.cast-placeholder.lucifer { background: linear-gradient(45deg, #000, #444); }
+
+.cast-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.cast-info h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.cast-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* ===== МОНСТРЫ ===== */
+.monsters-section {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, var(--hunter-dark), #000);
+    position: relative;
+}
+
+.section-header.dark .section-title {
+    color: var(--text);
+}
+
+.monster-showcase {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+
+.monster-main {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.monster-placeholder {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 2rem;
+}
+
+.monster-placeholder.demon {
+    background: linear-gradient(45deg, #000, var(--demon));
+}
+
+.monster-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.monster-details {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    padding: 2rem;
+}
+
+.monster-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--blood);
+    margin-bottom: 0.5rem;
+}
+
+.monster-class {
+    font-family: 'Special Elite', monospace;
+    color: var(--silver);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.weakness-list {
+    display: flex;
+    gap: 1rem;
+}
+
+.weakness-item {
+    background: rgba(139, 0, 0, 0.3);
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.monster-types {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.type-card {
+    background: var(--hunter-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.type-card:hover {
+    transform: translateX(5px);
+}
+
+.type-placeholder {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 2rem;
+}
+
+.type-placeholder.ghost { background: linear-gradient(45deg, #444, #666); }
+.type-placeholder.vampire { background: linear-gradient(45deg, #8b0000, #b22222); }
+.type-placeholder.werewolf { background: linear-gradient(45deg, #333, #555); }
+.type-placeholder.wendigo { background: linear-gradient(45deg, #222, #444); }
+
+.type-info {
+    flex: 1;
+    padding: 1rem;
+}
+
+.type-info h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 0.25rem;
+}
+
+.kill-method {
+    color: var(--blood);
+    font-family: 'Special Elite', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* ===== АРСЕНАЛ ===== */
+.arsenal-section {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, #000, var(--hunter-dark));
+}
+
+.weapons-display {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.legendary-weapon {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: center;
+    background: linear-gradient(45deg, var(--hunter-gray), #000);
+    border-radius: 10px;
+    padding: 3rem;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+}
+
+.weapon-placeholder {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 4rem;
+    background: linear-gradient(45deg, #222, #000);
+    border-radius: 10px;
+    border: 2px solid var(--blood);
+}
+
+.weapon-placeholder.colt {
+    background: linear-gradient(45deg, #333, #000);
+}
+
+.weapon-info {
+    color: var(--text);
+}
+
+.weapon-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.weapon-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: var(--text-dim);
+}
+
+.weapon-desc em {
+    color: var(--silver);
+    font-style: italic;
+}
+
+.weapon-specs {
+    display: flex;
+    gap: 2rem;
+}
+
+.spec {
+    padding: 1rem;
+    background: rgba(139, 0, 0, 0.2);
+    border-radius: 5px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.weapons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.weapon-item {
+    background: var(--hunter-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.weapon-item:hover {
+    transform: translateY(-5px);
+}
+
+.small-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 3rem;
+}
+
+.small-placeholder.silver { background: linear-gradient(45deg, #c0c0c0, #999); }
+.small-placeholder.shotgun { background: linear-gradient(45deg, #444, #222); }
+.small-placeholder.blade { background: linear-gradient(45deg, #8b0000, #000); }
+.small-placeholder.holy { background: linear-gradient(45deg, #1e3a8a, #3b82f6); }
+
+.item-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.item-info h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.item-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* ===== IMPALA ===== */
+.impala-section {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, var(--hunter-dark), #000);
+    position: relative;
+}
+
+.impala-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.impala-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.title-icon {
+    font-size: 2rem;
+    color: var(--blood);
+}
+
+.impala-title h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.impala-subtitle {
+    font-family: 'Special Elite', monospace;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.impala-showcase {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.impala-placeholder {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(45deg, #000, #222);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 1.5rem;
+    border: 3px dashed var(--blood);
+}
+
+.impala-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--text-dim);
+}
+
+.impala-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.spec-card {
+    background: rgba(26, 26, 26, 0.8);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    transition: border-color 0.3s;
+}
+
+.spec-card:hover {
+    border-color: var(--blood);
+}
+
+.spec-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--blood);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.spec-content {
+    flex: 1;
+}
+
+.spec-value {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--silver);
+    margin-bottom: 0.25rem;
+}
+
+.spec-label {
+    font-family: 'Special Elite', monospace;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.impala-quote {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(139, 0, 0, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+}
+
+.quote-content {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.quote-author {
+    font-family: 'Special Elite', monospace;
+    color: var(--silver);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* ===== СЕЗОНЫ ===== */
+.seasons-section {
+    padding: 6rem 0;
+    background: linear-gradient(to bottom, #000, var(--hunter-dark));
+}
+
+.season-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.season-group {
+    margin-bottom: 3rem;
+}
+
+.group-title {
+    font-family: 'Special Elite', monospace;
+    color: var(--silver);
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    padding-left: 1rem;
+    border-left: 3px solid var(--blood);
+}
+
+.seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.season-card {
+    background: var(--hunter-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.season-card:hover {
+    transform: translateY(-5px);
+}
+
+.season-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 3rem;
+    font-family: 'Cinzel', serif;
+}
+
+.season-placeholder.s1 { background: linear-gradient(45deg, #111, #333); }
+.season-placeholder.s3 { background: linear-gradient(45deg, #222, #444); }
+.season-placeholder.s5 { background: linear-gradient(45deg, #8b0000, #000); }
+.season-placeholder.s6 { background: linear-gradient(45deg, #333, #111); }
+.season-placeholder.s8 { background: linear-gradient(45deg, #444, #222); }
+.season-placeholder.s10 { background: linear-gradient(45deg, #000, #8b0000); }
+.season-placeholder.s11 { background: linear-gradient(45deg, #111, #333); }
+.season-placeholder.s13 { background: linear-gradient(45deg, #222, #444); }
+.season-placeholder.s15 { background: linear-gradient(45deg, #8b0000, #000); }
+
+.season-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.season-info h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.season-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.watch-cta {
+    text-align: center;
+    padding: 4rem;
+    background: linear-gradient(45deg, var(--hunter-gray), #000);
+    border-radius: 10px;
+    border: 1px solid var(--blood);
+}
+
+.watch-cta h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--silver);
+    margin-bottom: 1rem;
+}
+
+.watch-cta p {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.cta-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Special Elite', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.cta-btn.primary {
+    background: var(--blood);
+    color: white;
+}
+
+.cta-btn.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--silver);
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3);
+}
+
+/* ===== ФУТЕР ===== */
+.main-footer {
+    background: #000;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--blood);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.footer-devil-trap {
+    width: 60px;
+    height: 60px;
+    background: conic-gradient(from 0deg, var(--blood), var(--blood-dark), var(--blood));
+    -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="2"/><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="white" stroke-width="2"/></svg>') center/contain no-repeat;
+    margin: 0 auto 1rem;
+}
+
+.footer-logo h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    font-family: 'Special Elite', monospace;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.link-column h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.link-column a {
+    display: block;
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s;
+}
+
+.link-column a:hover {
+    color: var(--blood);
+}
+
+.footer-newsletter {
+    text-align: center;
+}
+
+.footer-newsletter h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--silver);
+    margin-bottom: 1rem;
+}
+
+.footer-newsletter p {
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: var(--hunter-gray);
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    border-radius: 5px;
+    color: var(--text);
+    font-family: 'Gothic A1', sans-serif;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--blood);
+}
+
+.subscribe-btn {
+    background: var(--blood);
+    color: white;
+    border: none;
+    width: 50px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.subscribe-btn:hover {
+    background: var(--blood-dark);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-quote {
+    font-style: italic;
+    color: var(--silver);
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+}
+
+.quote-source {
+    font-family: 'Special Elite', monospace;
+    color: var(--blood);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.footer-legal {
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--hunter-gray);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-icon:hover {
+    background: var(--blood);
+    transform: translateY(-3px);
+}
+
+/* ===== АУДИО ПЛЕЕР ===== */
+.audio-player {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(26, 26, 26, 0.95);
+    border: 1px solid var(--blood);
+    border-radius: 10px;
+    padding: 1rem;
+    width: 300px;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.audio-player.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.player-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.player-controls button:hover {
+    color: var(--blood);
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-title {
+    font-weight: 600;
+    color: var(--silver);
+    font-size: 0.9rem;
+}
+
+.track-artist {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.volume-slider {
+    width: 60px;
+    height: 3px;
+    -webkit-appearance: none;
+    background: var(--hunter-gray);
+    outline: none;
+    border-radius: 2px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--blood);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes saltMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 0; }
+}
+
+@keyframes rotateSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes devilSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes expandLine {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes scrollLine {
+    0%, 100% { height: 50px; opacity: 1; }
+    50% { height: 30px; opacity: 0.5; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+@media (max-width: 1024px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .hunters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .monster-showcase {
+        grid-template-columns: 1fr;
+    }
+    
+    .impala-showcase {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .mobile-toggle {
+        display: block;
+    }
+    
+    .mobile-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .mobile-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .mobile-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .weapon-specs {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .audio-player {
+        width: calc(100% - 4rem);
+        right: 1rem;
+        bottom: 1rem;
+    }
+}
